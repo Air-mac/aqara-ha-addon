@@ -3,6 +3,7 @@ version: "1.0.0"
 slug: aqara_cloud
 description: 用 Aqara 账号登录官方云 API，把设备的全部属性与事件接入 Home Assistant
 url: https://github.com/Air-mac/aqara-ha-addon
+icon: icon.png
 # 不指定 image，让 HA 用 build.yaml + Dockerfile 在本地构建（无需预先发布镜像到 GHCR）
 arch:
   - amd64
