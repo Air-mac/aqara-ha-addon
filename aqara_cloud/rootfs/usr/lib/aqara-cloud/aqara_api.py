@@ -242,7 +242,7 @@ class AqaraCloud:
         self,
         account: str,
         account_type: int = 0,
-        validity: str = "10y",
+        validity: str = "30d",
     ) -> Dict[str, Any]:
         """向 Aqara 账号发送短信/邮箱验证码。"""
         return await self.request(

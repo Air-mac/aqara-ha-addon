@@ -94,6 +94,10 @@ async function refresh() {
     $('statusBox').innerHTML = `✅ 已登录 · openId: <code>${s.open_id || '-'}</code><br>设备: ${s.device_count} · 实体: ${s.entity_count}`;
     $('loginForm').style.display = 'none';
     $('loggedBox').style.display = 'block';
+  } else if (s.credentials_ready === false) {
+    $('statusBox').innerHTML = '⚠️ 尚未配置开发者凭据。请先到加载项「配置」页填写 <b>AppId / AppKey / KeyId</b>（Aqara 开放平台应用的凭据），保存并重启本加载项后，再回来登录。';
+    $('loginForm').style.display = 'none';
+    $('loggedBox').style.display = 'none';
   } else {
     $('statusBox').textContent = '尚未登录，请使用 Aqara 账号授权。';
     $('loginForm').style.display = 'block';
@@ -180,6 +184,9 @@ class AuthServer:
         stats = self.stats_provider() if self.stats_provider else {}
         return web.json_response({
             "logged_in": self.cloud.is_logged_in,
+            "credentials_ready": bool(
+                self.cloud.app_id and self.cloud.app_key and self.cloud.key_id
+            ),
             "open_id": self.cloud.open_id,
             "expires_at": self.cloud.expires_at,
             "device_count": stats.get("devices", 0),
