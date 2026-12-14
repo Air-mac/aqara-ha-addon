@@ -1,0 +1,74 @@
+name: Aqara Cloud Bridge
+version: "1.0.0"
+slug: aqara_cloud
+description: 用 Aqara 账号登录官方云 API，把设备的全部属性与事件接入 Home Assistant
+url: https://github.com/Air-mac/aqara-ha-addon
+image: ghcr.io/Air-mac/aqara-ha-addon/aqara_cloud-{arch}
+arch:
+  - x86_64
+  - aarch64
+  - armv7l
+
+# 在 HA 侧边栏显示 Web UI，用于账号授权登录
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:home-automation
+init: false
+
+# 依赖 MQTT（Home Assistant 需安装 Mosquitto broker add-on）
+mqtt: true
+
+stdin: true
+stdout: true
+
+log_levels:
+  - debug
+  - info
+  - warning
+  - error
+
+options:
+  log_level: info
+  region: CN
+  app_id: ""
+  app_key: ""
+  key_id: ""
+  account: ""
+  account_type: 0
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_password: ""
+  mqtt_tls: false
+  discovery_prefix: homeassistant
+  device_name_prefix: ""
+  poll_interval: 60
+  enable_push: true
+  publish_all_resources: true
+  include_resource_patterns: []
+  exclude_resource_patterns: []
+  timezone: Asia/Shanghai
+
+schema:
+  log_level: list(debug|info|warning|error)
+  region: list(CN|USA|KR|RU|GER)
+  app_id: str
+  app_key: str
+  key_id: str
+  account: str?
+  account_type: int(0|1)
+  mqtt_host: str
+  mqtt_port: int
+  mqtt_user: str?
+  mqtt_password: str?
+  mqtt_tls: bool
+  discovery_prefix: str
+  device_name_prefix: str?
+  poll_interval: int(10|300)
+  enable_push: bool
+  publish_all_resources: bool
+  include_resource_patterns:
+    - str
+  exclude_resource_patterns:
+    - str
+  timezone: str

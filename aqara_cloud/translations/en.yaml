@@ -1,0 +1,52 @@
+configuration:
+  log_level:
+    name: Log level
+    description: Debug level produces a lot of output; use info normally.
+  region:
+    name: API region
+    description: The region where your Aqara account and devices are registered. China users choose CN.
+  app_id:
+    name: AppId
+    description: AppId from your Aqara IoT developer console (China service / whichever region you selected).
+  app_key:
+    name: AppKey
+    description: AppKey (secret) from the developer console.
+  key_id:
+    name: KeyId
+    description: KeyId used for MQ message push credentials.
+  account:
+    name: Aqara account (optional)
+    description: Phone/email prefill for the Web UI login. You can also type it in the Web UI.
+  account_type:
+    name: Account type
+    description: "0 = Aqara registered account (phone/email)."
+  mqtt_host:
+    name: MQTT host
+    description: Usually core-mosquitto when using the Mosquitto add-on.
+  mqtt_port:
+    name: MQTT port
+  mqtt_user:
+    name: MQTT user
+  mqtt_password:
+    name: MQTT password
+  mqtt_tls:
+    name: MQTT TLS
+  discovery_prefix:
+    name: MQTT discovery prefix
+  poll_interval:
+    name: Polling interval (seconds)
+    description: Backup status refresh interval; real-time updates come from RocketMQ push when enabled.
+  enable_push:
+    name: Enable RocketMQ push
+    description: Requires the librocketmq.so library in the image and MQ push enabled in the developer console.
+  publish_all_resources:
+    name: Publish all resources
+    description: By default every exposed resource becomes an entity. Keep enabled to avoid losing functionality.
+  include_resource_patterns:
+    name: Include resource patterns
+    description: Regex list. If set, only matching resources are exposed. Leave empty to expose everything.
+  exclude_resource_patterns:
+    name: Exclude resource patterns
+    description: Regex list of resources to hide. Leave empty to expose everything.
+  timezone:
+    name: Timezone

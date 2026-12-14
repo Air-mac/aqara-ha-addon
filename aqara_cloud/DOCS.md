@@ -1,0 +1,59 @@
+# Aqara Cloud Bridge
+
+通过 **Aqara 官方云 API** 把 Aqara 账号下的设备接入 Home Assistant。使用你自己的开发者应用身份 + Aqara 账号短信验证码授权，无需 HomeKit 配对。
+
+## 前置准备（一次性）
+
+1. 注册并实名认证 [Aqara IoT 开发者平台](https://developer.aqara.com/)（个人认证免费）。
+2. 创建应用，拿到 **AppId / AppKey / KeyId**（国内用户请展开「中国服务」对应的密钥）。
+3. 在应用详情 → 消息推送 → 选择 **中国服务 + MQ 消息推送 + 全订阅** 并保存（这样才有实时状态推送）。
+4. 确认 Home Assistant 已安装 **Mosquitto broker** 插件，并且 MQTT 集成已配置。
+
+> 免费额度通常为 10 万次 API 调用/月，设备多时可按需在开发者后台升级。
+
+## 安装
+
+1. 在 HA 加载项仓库中添加本仓库地址：`https://github.com/Air-mac/aqara-ha-addon`
+2. 刷新页面，安装 **Aqara Cloud Bridge**。
+3. 在插件「配置」页填写 AppId、AppKey、KeyId、区域（国内选 CN）、MQTT 信息。
+4. 启动插件，打开插件的 **Web UI**（侧边栏）。
+
+## 登录（Aqara 账号）
+
+在 Web UI 中：
+1. 输入你的 Aqara 手机号或邮箱（与 Aqara Home App 一致）。
+2. 点击 **发送验证码**，Aqara 官方会发短信/邮件。
+3. 输入验证码，点击 **登录并同步设备**。
+
+Token 保存在 `/data/token.json`（权限 600），默认有效期 10 年，过期会自动用 refreshToken 刷新；也可随时在 Web UI 重新登录。
+
+## 设备功能
+
+- 自动拉取账号下**全部设备**（含网关下的子设备）和每个型号**全部开放的 resource**。
+- 按资源语义自动映射为 HA 实体：开关、灯、窗帘、温湿度、功率/电量、人体/门窗/水浸/烟雾、事件按钮、空调温控等。
+- 未识别的资源也不会丢弃：可读资源生成 sensor，可写资源生成 number/text，事件生成 event 实体。
+- 实时状态来自 RocketMQ 推送；`poll_interval` 秒轮询作为兜底。
+- 控制命令通过 MQTT 回调写入 Aqara 云 API。
+
+## 自定义映射（高级）
+
+如果某个资源的单位/变换不对，编辑 `/data/resource_profiles.yaml`：
+
+```yaml
+rules:
+  - match: id_prefix      # name_kw | id_prefix | id_regex
+    value: "0.1.85"
+    platform: sensor
+    device_class: temperature
+    unit: "°C"
+    transform: x0.01
+```
+
+保存后在 Web UI 点击「立即重新同步设备」。内置规则见容器 `/usr/lib/aqara-cloud/mapping.py`。
+
+## 常见问题
+
+- **MQTT 连不上**：确认 Mosquitto 插件已启动，配置页 mqtt_host 为 `core-mosquitto`，端口 1883。
+- **实时状态不更新**：开发者后台未开启 MQ 消息推送/全订阅，或镜像缺少 `librocketmq.so`；此时轮询仍可更新状态。
+- **API 返回 108/109**：token 过期，插件会自动刷新；若持续失败请在 Web UI 重新登录。
+- **实体太多**：可在配置里用 `exclude_resource_patterns` 隐藏诊断类资源（如 `8.0.*`）。

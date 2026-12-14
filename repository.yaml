@@ -1,0 +1,4 @@
+name: Aqara Cloud Bridge Add-on Repository
+url: https://github.com/Air-mac/aqara-ha-addon
+maintainer: Air-mac
+description: 通过 Aqara 官方云 API（账号授权）把设备全量接入 Home Assistant

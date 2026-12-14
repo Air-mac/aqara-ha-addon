@@ -1,0 +1,20 @@
+# Aqara 资源 -> Home Assistant 实体映射（用户可编辑，优先级高于内置规则）
+#
+# 每条规则的字段：
+#   match: name_kw | id_prefix | id_regex
+#   value: 匹配值（name_kw 为资源名关键词，id_prefix 为资源 ID 前缀，id_regex 为正则）
+#   platform: sensor | binary_sensor | switch | light | cover | number | select | text | button | event | climate
+#   device_class / state_class / unit / icon / category: 可选
+#   transform: x100 | x0.01 | x0.001 | bool | onoff | percent | kelvin | rgb ...
+#   min_value / max_value / step / options: 可选（number/select 用）
+#
+# 示例：把你自己的某个资源映射为温湿度传感器
+# rules:
+#   - match: id_prefix
+#     value: "0.1.85"
+#     platform: sensor
+#     device_class: temperature
+#     unit: "°C"
+#     transform: x0.01
+
+rules: []

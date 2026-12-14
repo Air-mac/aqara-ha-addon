@@ -1,0 +1,8 @@
+#!/usr/bin/with-contenv bashio
+
+exit_code=$1
+if [ "$exit_code" -ne 0 ]; then
+    bashio::log.error "Aqara Cloud Bridge exited with code ${exit_code}, restarting..."
+else
+    bashio::log.info "Aqara Cloud Bridge stopped."
+fi

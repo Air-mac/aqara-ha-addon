@@ -1,0 +1,52 @@
+configuration:
+  log_level:
+    name: 日志级别
+    description: debug 输出很多，日常用 info 即可。
+  region:
+    name: API 区域
+    description: 你的 Aqara 账号和设备所属区域，国内用户选 CN。
+  app_id:
+    name: AppId
+    description: Aqara IoT 开发者后台的 AppId（中国服务或你选择的区域）。
+  app_key:
+    name: AppKey
+    description: 开发者后台的 AppKey（密钥）。
+  key_id:
+    name: KeyId
+    description: 用于 MQ 消息推送凭据的 KeyId。
+  account:
+    name: Aqara 账号（可选）
+    description: 用于 Web UI 登录时预填手机号/邮箱，也可以直接在网页里输入。
+  account_type:
+    name: 账号类型
+    description: "0 = Aqara 注册账号（手机号/邮箱）。"
+  mqtt_host:
+    name: MQTT 地址
+    description: 使用 Mosquitto 插件时通常为 core-mosquitto。
+  mqtt_port:
+    name: MQTT 端口
+  mqtt_user:
+    name: MQTT 用户
+  mqtt_password:
+    name: MQTT 密码
+  mqtt_tls:
+    name: MQTT TLS
+  discovery_prefix:
+    name: MQTT 发现前缀
+  poll_interval:
+    name: 轮询间隔（秒）
+    description: 状态兜底刷新间隔；开启推送时实时状态由 RocketMQ 推送。
+  enable_push:
+    name: 启用 RocketMQ 推送
+    description: 需要镜像内含 librocketmq.so，且开发者后台开启 MQ 消息推送（全订阅）。
+  publish_all_resources:
+    name: 发布全部资源
+    description: 默认把设备开放的每个资源都生成实体，保持开启以免功能缺失。
+  include_resource_patterns:
+    name: 包含资源规则
+    description: 正则表达式列表。设置后仅发布匹配的资源；留空表示发布全部。
+  exclude_resource_patterns:
+    name: 排除资源规则
+    description: 正则表达式列表，用于隐藏某些资源；留空表示不排除。
+  timezone:
+    name: 时区
