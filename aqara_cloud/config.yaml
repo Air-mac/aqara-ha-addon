@@ -14,8 +14,8 @@ arch:
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:home-automation
-# 使用 s6-overlay 启动 rootfs/etc/services.d 下的服务脚本（base-python 镜像自带 s6）
-init: true
+# 直接通过 Dockerfile CMD 前台运行 run.sh，不启用 s6-overlay（避免 pid1 冲突）
+init: false
 
 # 依赖 MQTT（Home Assistant 需安装 Mosquitto broker add-on）
 mqtt: true
