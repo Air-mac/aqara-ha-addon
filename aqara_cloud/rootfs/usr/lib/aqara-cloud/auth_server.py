@@ -17,9 +17,10 @@ def format_api_error(exc: AqaraCloudError) -> str:
     """把 Aqara 错误码转成可操作的中文提示。"""
     if exc.code == 106:
         return (
-            "106: 签名无效。请确认 AppId/AppKey/KeyId 来自同一个已审核通过的应用；"
-            "个人/未付费账号通常只能使用开发者后台的默认项目，新建项目审核中会一直报 106。"
-            "另外可尝试把 KeyId 开头的 K. 去掉后重启插件。"
+            "106: 签名无效或开发者项目的数据服务已被停止。请先查看 Aqara 开发者账号邮箱："
+            "若收到“API 调用/消息推送超过每月 10 万次免费额度、已停止项目数据服务”的通知，"
+            "需联系 Aqara 商务恢复服务或升级配额；否则请确认 AppId/AppKey/KeyId 来自同一个"
+            "已审核通过的应用，并可尝试把 KeyId 开头的 K. 去掉后重启插件。"
         )
     if exc.code in (108, 109):
         return f"{exc.code}: 登录状态已失效，请重新登录。"
