@@ -3,7 +3,7 @@ version: "1.0.0"
 slug: aqara_cloud
 description: 用 Aqara 账号登录官方云 API，把设备的全部属性与事件接入 Home Assistant
 url: https://github.com/Air-mac/aqara-ha-addon
-image: ghcr.io/Air-mac/aqara-ha-addon/aqara_cloud-{arch}
+# 不指定 image，让 HA 用 build.yaml + Dockerfile 在本地构建（无需预先发布镜像到 GHCR）
 arch:
   - x86_64
   - aarch64
@@ -13,7 +13,8 @@ arch:
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:home-automation
-init: false
+# 使用 s6-overlay 启动 rootfs/etc/services.d 下的服务脚本（base-python 镜像自带 s6）
+init: true
 
 # 依赖 MQTT（Home Assistant 需安装 Mosquitto broker add-on）
 mqtt: true
