@@ -31,7 +31,7 @@
 2. 点击 **发送验证码**，Aqara 官方会发短信/邮件。
 3. 输入验证码，点击 **登录并同步设备**。
 
-Token 保存在 `/data/token.json`（权限 600），默认有效期 10 年，过期会自动用 refreshToken 刷新；也可随时在 Web UI 重新登录。
+Token 保存在 `/data/token.json`（权限 600）。验证码申请时 `accessTokenValidity` 使用官方允许的 `30d`，accessToken 到期后会自动用 refreshToken 刷新；也可随时在 Web UI 重新登录。
 
 ## 设备功能
 
@@ -59,7 +59,9 @@ rules:
 
 ## 常见问题
 
-- **MQTT 连不上**：确认 Mosquitto 插件已启动，配置页 mqtt_host 为 `core-mosquitto`，端口 1883。
+- **MQTT 连不上**：确认 Mosquitto 插件已启动，配置页 mqtt_host 为 `core-mosquitto`，端口 1883，用户名/密码与 Mosquitto broker 的 Logins 一致。
+- **发送验证码报 302**：确认凭据已填写并重启插件；`accessTokenValidity` 必须是官方支持的 `1~24h` 或 `1~30d`，插件已使用 `30d`。
+- **发送验证码报 106 / 签名无效**：确认 AppId/AppKey/KeyId 来自同一个**已审核通过**的应用。非付费个人账号通常只能使用开发者后台的默认项目，新建项目在审核中会持续返回 106。也可以尝试把 KeyId 开头的 `K.` 去掉后重启插件。
 - **实时状态不更新**：开发者后台未开启 MQ 消息推送/全订阅，或镜像缺少 `librocketmq.so`；此时轮询仍可更新状态。
 - **API 返回 108/109**：token 过期，插件会自动刷新；若持续失败请在 Web UI 重新登录。
 - **实体太多**：可在配置里用 `exclude_resource_patterns` 隐藏诊断类资源（如 `8.0.*`）。

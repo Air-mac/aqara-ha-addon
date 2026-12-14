@@ -12,6 +12,24 @@ from aqara_api import AqaraCloud, AqaraCloudError
 
 _LOGGER = logging.getLogger("aqara.web")
 
+
+def format_api_error(exc: AqaraCloudError) -> str:
+    """把 Aqara 错误码转成可操作的中文提示。"""
+    if exc.code == 106:
+        return (
+            "106: 签名无效。请确认 AppId/AppKey/KeyId 来自同一个已审核通过的应用；"
+            "个人/未付费账号通常只能使用开发者后台的默认项目，新建项目审核中会一直报 106。"
+            "另外可尝试把 KeyId 开头的 K. 去掉后重启插件。"
+        )
+    if exc.code in (108, 109):
+        return f"{exc.code}: 登录状态已失效，请重新登录。"
+    if exc.code == 302:
+        return "302: 参数错误。请检查账号格式、账号类型和 accessTokenValidity 设置。"
+    if exc.code == 817:
+        return "817: 验证码发送过于频繁，请稍后再试。"
+    return f"{exc.code}: {exc.message}"
+
+
 HTML = r"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -203,7 +221,7 @@ class AuthServer:
             await self.cloud.send_auth_code(account, account_type)
             return web.json_response({"ok": True})
         except AqaraCloudError as exc:
-            return web.json_response({"ok": False, "error": f"{exc.code}: {exc.message}"})
+            return web.json_response({"ok": False, "error": format_api_error(exc)})
         except Exception as exc:
             return web.json_response({"ok": False, "error": str(exc)})
 
@@ -220,7 +238,7 @@ class AuthServer:
                 await self.on_login()
             return web.json_response({"ok": True})
         except AqaraCloudError as exc:
-            return web.json_response({"ok": False, "error": f"{exc.code}: {exc.message}"})
+            return web.json_response({"ok": False, "error": format_api_error(exc)})
         except Exception as exc:
             _LOGGER.exception("login failed")
             return web.json_response({"ok": False, "error": str(exc)})
