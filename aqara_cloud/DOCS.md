@@ -11,12 +11,18 @@
 
 > 免费额度通常为 10 万次 API 调用/月，设备多时可按需在开发者后台升级。
 
-## 安装
+## 安装（添加到 Home Assistant）
 
-1. 在 HA 加载项仓库中添加本仓库地址：`https://github.com/Air-mac/aqara-ha-addon`
-2. 刷新页面，安装 **Aqara Cloud Bridge**。
-3. 在插件「配置」页填写 AppId、AppKey、KeyId、区域（国内选 CN）、MQTT 信息。
-4. 启动插件，打开插件的 **Web UI**（侧边栏）。
+> 仅支持 HA OS / Supervised；Core / Container 原生安装不支持 Add-on。
+
+1. HA 侧边栏 → **设置** → **加载项** → 右下角 **加载项仓库**。
+2. 右上角 **⋮** → **仓库** → 粘贴 `https://github.com/Air-mac/aqara-ha-addon` → **添加**。
+3. 关闭并点 **↻ 刷新**，在商店里搜到 **Aqara Cloud Bridge** → **安装**。
+4. 配置页填写 `app_id`/`app_key`/`key_id`、`region: CN`、MQTT（`core-mosquitto`:1883，账号密码按实际，未设留空），其余默认 → **保存**。
+5. **启动**，刷新页面后从侧边栏打开插件 **Web UI**，用 Aqara 账号 + 短信验证码登录，设备自动同步。
+6. 在 **设置 → 设备与服务 → 实体** 查看同步过来的设备。
+
+完整图文步骤见仓库首页 README。
 
 ## 登录（Aqara 账号）
 
