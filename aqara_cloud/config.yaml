@@ -5,9 +5,9 @@ description: 用 Aqara 账号登录官方云 API，把设备的全部属性与�
 url: https://github.com/Air-mac/aqara-ha-addon
 # 不指定 image，让 HA 用 build.yaml + Dockerfile 在本地构建（无需预先发布镜像到 GHCR）
 arch:
-  - x86_64
+  - amd64
   - aarch64
-  - armv7l
+  - armv7
 
 # 在 HA 侧边栏显示 Web UI，用于账号授权登录
 ingress: true
