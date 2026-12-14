@@ -57,7 +57,7 @@ schema:
   app_key: str
   key_id: str
   account: str?
-  account_type: int(0|1)
+  account_type: int(0,1)
   mqtt_host: str
   mqtt_port: int
   mqtt_user: str?
@@ -65,7 +65,7 @@ schema:
   mqtt_tls: bool
   discovery_prefix: str
   device_name_prefix: str?
-  poll_interval: int(10|300)
+  poll_interval: int(10,300)
   enable_push: bool
   publish_all_resources: bool
   include_resource_patterns:
