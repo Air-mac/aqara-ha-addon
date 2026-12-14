@@ -1,4 +1,4 @@
-ARG BUILD_FROM
+ARG BUILD_FROM=ghcr.io/hassio-addons/base-python:13.1.3
 FROM $BUILD_FROM
 
 ENV LANG C.UTF-8
@@ -29,12 +29,11 @@ RUN arch="$(uname -m)"; \
       *)       lib=/tmp/3rd_libs/x86_64/librocketmq.so ;; \
     esac; \
     if [ -f "$lib" ]; then cp "$lib" /usr/local/lib/librocketmq.so; ldconfig /usr/local/lib 2>/dev/null || true; fi; \
-    python3 -m pip install --no-cache-dir rocketmq==2.1.0 || true; \
+    python3 -m pip install --no-cache-dir rocketmq==0.4.4 || true; \
     rm -rf /tmp/3rd_libs
 
-# 赋予执行权限
-RUN chmod +x /usr/bin/aqara-bridge \
-    && chmod +x /etc/cont-init.d/*.sh \
+# 赋予执行权限（服务脚本直接 exec python3 main.py，无需 /usr/bin/aqara-bridge）
+RUN chmod +x /etc/cont-init.d/*.sh \
     && chmod +x /etc/services.d/aqara-bridge/run \
     && chmod +x /etc/services.d/aqara-bridge/finish
 
@@ -42,4 +41,4 @@ EXPOSE 8099
 
 LABEL io.hass.version="1.0.0" \
       io.hass.type="addon" \
-      io.hass.arch="x86_64,aarch64,armv7l"
+      io.hass.arch="amd64,aarch64,armv7"
